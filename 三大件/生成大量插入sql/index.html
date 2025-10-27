@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate SQL File with AUTO_INCREMENT ID</title>
+</head>
+<body>
+    <button onclick="generateSQL(1000000)">Generate SQL File</button>
+
+    <script>
+        function generateSQL(num) {
+            // 创建 SQL 插入语句的头部，注意这里不包含 id，因为它是自增的
+            let sqlContent = "INSERT INTO test_thread (username, email) VALUES\n";
+            
+            // 生成10000条数据
+            for (let i = 1; i <= num; i++) {
+                const username = `user${i}`;
+                const email = `user${i}@example.com`;
+                
+                // 格式化每一条数据
+                let values = `('${username}', '${email}')`;
+                // 如果是最后一条记录，末尾不加逗号
+                if (i === num) {
+                    values += ";";
+                } else {
+                    values += ",";
+                }
+
+                // 将每条插入语句追加到 SQL 内容中
+                sqlContent += values + '\n';
+            }
+
+            // 创建一个 Blob 对象来保存 SQL 内容
+            const blob = new Blob([sqlContent], { type: 'text/sql' });
+            
+            // 创建一个 URL 对象，用于下载文件
+            const url = URL.createObjectURL(blob);
+            
+            // 创建一个 <a> 标签并模拟点击下载文件
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'insert_users.sql'; // 指定下载文件名
+            a.click();
+            
+            // 释放 URL 对象
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

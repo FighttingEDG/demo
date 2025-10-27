@@ -1,0 +1,77 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav {
+    background-color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    padding: 1rem;
+    text-decoration: none;
+    text-align: center;
+}
+
+nav a:hover {
+    background-color: #575757;
+}
+
+.container {
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.column {
+    flex: 1;
+    min-width: 250px;
+    background-color: #f2f2f2;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+footer {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+/* 小屏幕设备（手机） */
+@media (max-width: 767px) {
+    html{
+        font-size: 12px;
+    }
+}
+
+/* 中等屏幕设备（平板） */
+@media (min-width: 768px) and (max-width: 991px) {
+    html{
+        font-size: 14px;
+    }
+}
+
+/* 大屏幕设备（桌面） */
+@media (min-width: 992px) {
+    html{
+        font-size: 16px;
+    }
+}

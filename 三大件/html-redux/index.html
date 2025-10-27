@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redux示例</title>
+    <script src="https://cdn.jsdelivr.net/npm/redux@latest/dist/redux.min.js"></script>
+</head>
+
+<body>
+    <button id="decrement">-</button>
+    <span id="count">0</span>
+    <button id="increment">+</button>
+</body>
+<script>
+    // 1. 定义一个reducer函数
+    // state：管理初始状态，action对象的type属性标记当前操作的类型
+    function reducer(state = { count: 0 }, action) {
+        // 返回一个新的数据对象是因为，原始数据不可变，只能在初始状态上做操作
+        // 返回最新的state供subscribe取
+        if (action.type === 'INCREMENT') {
+            return { count: state.count + 1 }
+        }
+        if (action.type === 'DECREMENT') {
+            return { count: state.count - 1 }
+        }
+        return state
+    }
+    // 2. 使用createStore方法传入reducer函数，生成store实例对象
+    const store = Redux.createStore(reducer)
+    // 3. 使用store实例的subscribe方法订阅数据变化
+    store.subscribe(() => {
+        // 回调函数会在数据变化时自动执行
+        // 使用最新的state
+        // console.log(store.getState())
+        document.getElementById('count').textContent = store.getState().count
+    })
+    // 4. 使用store实例的dispatch方法提交action对象，触发数据变化
+
+    // 增
+    const inBtn = document.getElementById('increment')
+    inBtn.addEventListener('click', () => {
+        // 其实就是传type值调用对应方法
+        store.dispatch({type: 'INCREMENT'})
+    })
+    // 减
+    const dBtn = document.getElementById('decrement')
+    dBtn.addEventListener('click', () => {
+        store.dispatch({type: 'DECREMENT'})
+    })
+    // 5. 使用store实例的getState方法获取最新状态数据更新到视图
+    // 其实就是subscribe
+</script>
+
+</html>

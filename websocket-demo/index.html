@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket 客户端</title>
+</head>
+<body>
+  <h1>WebSocket 客户端</h1>
+  <button id="sendMessage">发送消息</button>
+  <div id="message"></div>
+
+  <script>
+    // 连接到 WebSocket 服务器
+    const socket = new WebSocket('ws://localhost:8080');
+
+    socket.onopen = function() {
+      console.log('连接已建立');
+      socket.send('建立连接就发一次消息，客户端发送消息给服务器'); // 发送消息到服务器
+    };
+
+    socket.onmessage = function(event) {
+      console.log('收到来自服务器的消息:', event.data);
+      document.getElementById('message').innerText = '服务器响应: ' + event.data;
+    };
+
+    socket.onerror = function(error) {
+      console.log('服务器错误：', error);
+    };
+
+    socket.onclose = function() {
+      console.log('连接已关闭');
+    };
+
+    // 按钮点击事件，发送消息
+    document.getElementById('sendMessage').addEventListener('click', function() {
+      socket.send('点击按钮发送的消息');
+    });
+  </script>
+</body>
+</html>

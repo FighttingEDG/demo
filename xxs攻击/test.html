@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS 演示</title>
+</head>
+<body>
+    <h1>请输入内容</h1>
+    <input type="text" id="userInput">
+    <button onclick="displayInput()">提交</button>
+    <p>结果：</p>
+    <div id="output"></div>
+
+    <script>
+        function displayInput() {
+            // 获取用户输入
+            const input = document.getElementById('userInput').value;
+
+            // 直接将用户输入插入到页面中（危险操作，容易引发 XSS）
+            document.getElementById('output').innerHTML = input;
+        }
+    </script>
+</body>
+</html>

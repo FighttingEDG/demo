@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>嵌套页面示例</title>
+</head>
+
+<body>
+  <h1>主页面</h1>
+  <iframe src="./index.html" id="myIframe" style="width:100%; border:none;"></iframe>
+</body>
+<script>
+  // 获取页面中的 iframe 元素
+  const iframe = document.getElementById('myIframe');
+
+  // 当 iframe 加载完成后执行以下函数
+  iframe.onload = function () {
+    // 获取 iframe 内部的文档对象（兼容不同浏览器写法）
+    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+    // 获取 iframe 内部 body 的实际内容高度
+    const height = iframeDoc.body.scrollHeight;
+
+    // 设置 iframe 的高度为内容实际高度（实现自适应）
+    iframe.style.height = height + 'px';
+  };
+</script>
+
+</html>
